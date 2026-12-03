@@ -14,7 +14,7 @@ import ModeScreenshot from '@site/src/components/ModeScreenshot';
 
 During audits, offboarding, or license reviews, you need a clear answer to "who has access to what?" fast. **App Assignment Reporting** gives you a single view of every user-to-app relationship in your organization. Instead of cross-referencing spreadsheets, you get the answer in seconds.
 
-The report supports two pivot modes — by app and by user — with search, pagination, and export to Google Sheets, CSV, TSV, or JSON.
+The report supports two pivot modes — by app and by user — with search, pagination, and downloads in CSV, TSV, or JSON.
 
 <ModeScreenshot path="Reports/App-assignment-reports" alt="App Assignment Report showing all apps with expandable user assignment details" />
 
@@ -33,6 +33,7 @@ Both views trace back to the assignment source, so you can see exactly *why* som
 |---|---|
 | **Compliance audit** | Pivot by app to show auditors exactly who has access to a regulated system. Export as CSV for their records. |
 | **Offboarding** | Pivot by user to see every app a departing employee holds. Cross-reference with their [User Detail](/using-shiftcontrol/Users/Editing-a-user/) page to verify revocation. |
+| **Review apps with the same name** | Pivot by user and download a CSV. If someone has access to two different apps both named GitHub, keep both rows in your review. |
 | **License optimization** | Pivot by app to identify users who hold seats in tools they no longer use. Reclaim those licenses — cross-reference with the [App Spend Dashboard](/using-shiftcontrol/Dashboards/app-spend/) to see what each unused license costs. |
 | **Security review** | Pivot by app for sensitive systems. Confirm access is granted only through approved [groups](/using-shiftcontrol/Groups/Group-management/), not ad-hoc direct assignments. |
 
@@ -54,18 +55,20 @@ This view is especially useful during offboarding — you can see at a glance ev
 
 ## Exporting Data
 
-Click **Export** to download the current view. Available formats:
+1. Open **Reports → App assignments** and choose **App** or **User** under **Pivot by**, depending on whether your review starts with an app or a person.
+2. Open the download menu next to the search box and choose a format:
+   - **CSV** or **TSV** for spreadsheets or compliance tools.
+   - **JSON (Flattened)** for a list of assignment records, or **JSON (Nested)** to keep assignments grouped by the selected pivot.
+3. To work in Google Sheets, download **CSV** and import it into a spreadsheet you own. Direct export to Google Sheets is no longer available.
 
-- **Google Sheets** — opens directly in your Google Workspace
-- **CSV / TSV** — for spreadsheet tools or compliance systems
-- **JSON (Flattened or Nested)** — for programmatic consumption
-
-Exports respect your active pivot and search filters, so you can generate targeted reports for specific apps, departments, or audit scopes.
+<ModeScreenshot path="Reports/App-assignment-export" alt="App assignments by user with the download menu open, showing CSV, TSV, flattened JSON, and nested JSON" />
 
 ## Things to Know
 
 - **Both direct and group assignments are included.** No need to run separate queries — the report shows the full picture.
 - **Toggling pivots preserves your search.** Switch between App and User views without losing your filter.
+- **In the User pivot, different apps with the same name stay separate** in CSV, TSV, and flattened JSON. Don't remove rows just because the user and app name match.
+- **Search narrows the table, not the download.** Filter the downloaded file if you only need a subset.
 - **Reports reflect current state.** For historical snapshots, export regularly or use your identity provider's audit logs.
 - **Group assignments trace back to the source group.** If you need to change who has access to an app, the assignment method tells you whether to edit the user or the group.
 
