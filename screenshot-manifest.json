@@ -387,6 +387,14 @@
       "component": "ModeScreenshot",
       "usedIn": ["docs/using-shiftcontrol/Reports/App-assignment-reports.mdx"]
     },
+    "Reports/App-assignment-export": {
+      "route": "/admin/org/reports/apps/assignments",
+      "action": "Select User under Pivot by, then open the download menu next to the search box.",
+      "description": "App assignments by user with CSV, TSV, flattened JSON, and nested JSON download options.",
+      "modes": ["jc_gws", "jc_only", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/using-shiftcontrol/Reports/App-assignment-reports.mdx"]
+    },
 
     "Settings/Directories": {
       "route": "/settings/connectors/directories",
