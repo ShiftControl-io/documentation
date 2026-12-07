@@ -62,7 +62,8 @@
     "serialize-javascript": "^7.0.3",
     "minimatch": "^11.0.10",
     "tinypool": "^2.2.0",
-    "uuid": "^11.1.1"
+    "uuid": "^11.1.1",
+    "websocket-driver": "^0.8.1"
   },
   "allowScripts": {
     "core-js@3.51.0": true,
