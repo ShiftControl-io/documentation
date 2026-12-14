@@ -87,12 +87,19 @@
   "screenshots": {
     "_comment": "All paths relative to static/img/ShiftControl/. All captured per mode × per theme unless 'modes' restricts it.",
 
+    "WorkspaceAudit/Walkthrough": {
+      "route": "/admin/workspace-audit/findings",
+      "description": "Animated WebP: show Findings, open a finding, then show Changes and Compliance in the local Workspace Audit screenshot demo.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/overview.mdx"]
+    },
     "WorkspaceAudit/Findings": {
       "route": "/admin/workspace-audit/findings",
       "description": "Premium findings with the latest check, risk levels, and results. Enable Workspace Audit in the local screenshot demo before capture.",
       "modes": ["jc_gws", "gws_only"],
       "component": "ModeScreenshot",
-      "usedIn": ["docs/workspace-audit/findings-and-fixes.mdx"]
+      "usedIn": ["docs/workspace-audit/overview.mdx", "docs/workspace-audit/findings-and-fixes.mdx"]
     },
     "WorkspaceAudit/Changes": {
       "route": "/admin/workspace-audit/changes",

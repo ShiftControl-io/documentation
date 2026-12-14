@@ -1,10 +1,17 @@
 ---
 title: 'Workspace Audit Overview'
 sidebar_label: 'Overview'
-description: 'Learn how ShiftControl Workspace Audit checks Google Workspace and compare Free, Standard, and Premium.'
+description: 'See how ShiftControl Workspace Audit checks Google Workspace for configuration risks and helps you review findings.'
 ---
 
+import ConditionalContent from '@site/src/components/ConditionalContent';
+import ModeScreenshot from '@site/src/components/ModeScreenshot';
+
 ShiftControl Workspace Audit checks your Google Workspace for security and configuration risks. Use it to spot problems such as accounts without 2-step verification, Google Groups that allow public joining, and domains missing email authentication.
+
+<ModeScreenshot path="WorkspaceAudit/Findings" modes={["google-only", "jc-google", "google-jc"]} alt="Workspace Audit Findings showing the latest results, risk levels, and the findings grid" />
+
+ShiftControl Starter includes Workspace Audit Standard, and ShiftControl Core and Enterprise include Workspace Audit Premium.
 
 ## How it works
 
@@ -12,20 +19,18 @@ Workspace Audit checks your connected Google Workspace and shows the results fro
 
 If you're taking over a Google Workspace, start with high-risk findings and check which settings or accounts are affected. If you're preparing for an audit, use the Compliance view to see which controls a finding relates to, then export a report for your reviewer.
 
-## Compare plans
-
-**ShiftControl Core and Enterprise include Workspace Audit Premium. ShiftControl Starter includes Workspace Audit Standard.** You can also [sign up for Workspace Audit on its own](/workspace-audit/getting-started/#sign-up-for-standalone-workspace-audit).
-
-| Capability | Free | Standard | Premium |
-| --- | --- | --- | --- |
-| Scheduled checks | Every three months | About hourly | About hourly |
-| Recheck one finding | Not included | Included | Included |
-| Finding details | Selected headlines and counts, with limited evidence and fixes | More findings, with evidence and fix steps on selected findings | Broadest coverage, with more evidence and fix steps |
-| [Findings history and email alerts](/workspace-audit/changes-and-alerts/) | Not included | 90 days of history, change alerts, and weekly summaries | Full findings history, change alerts, and weekly summaries |
-| [Compliance view](/workspace-audit/compliance/) and [risk acceptance](/workspace-audit/findings-and-fixes/#accept-a-risk) | Not included | Not included | Included |
-| [PDF and CSV exports](/workspace-audit/exports/) | Plan-visible findings and details | Plan-visible findings and details | Plan-visible findings and details |
-
 The plan determines how much you can see for each finding. Your role and the permissions granted to ShiftControl in Google Workspace separately determine what you can do. Some checks also depend on the Google Workspace edition or the data Google makes available.
+
+## See Workspace Audit in action
+
+This Premium example shows the findings list, the details of a finding, the change history, and the Compliance view.
+
+<ConditionalContent modes={["google-only", "jc-google", "google-jc"]}>
+  <details>
+    <summary>Watch the walkthrough</summary>
+    <ModeScreenshot path="WorkspaceAudit/Walkthrough" modes={["google-only", "jc-google", "google-jc"]} alt="Workspace Audit walkthrough: open a finding, review recent changes, and see findings mapped to compliance controls" />
+  </details>
+</ConditionalContent>
 
 ## Next steps
 
