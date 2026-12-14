@@ -1,0 +1,32 @@
+---
+title: 'Export Workspace Audit Reports'
+sidebar_label: 'Exports'
+description: 'Download or email a Workspace Audit report as a formatted PDF or a spreadsheet-ready CSV.'
+---
+
+Export a snapshot of the latest Workspace Audit findings for an auditor, a security review, or your own follow-up. Use PDF for a formatted report, or CSV to sort and filter selected checks in a spreadsheet.
+
+import Admonition from '@theme/Admonition';
+import ModeScreenshot from '@site/src/components/ModeScreenshot';
+
+## Export and share a report
+
+<ModeScreenshot path="WorkspaceAudit/Export" modes={["google-only", "jc-google", "google-jc"]} alt="Workspace Audit export dialog with PDF and CSV options, report filters, and sharing settings" />
+
+1. Open **Workspace Audit → Findings** and choose **Export and share**.
+2. Choose **PDF** or **CSV**. Narrow the report to the risk levels and areas you want to share.
+
+<Admonition type="info" title="Export detail varies by plan">
+  Reports include only the findings and evidence your plan exposes. Choosing to include names or email addresses doesn't unlock evidence hidden on your plan. Accepted-risk details are available with Premium.
+</Admonition>
+
+3. Review the privacy options. PDF shows affected users and groups as counts, not names. In CSV, keep counts only unless the recipient needs identifiers and is allowed to see them.
+4. Choose **Download**, or **Email** if your role allows it. When emailing, double-check the recipients and scope before sending.
+
+For an external audit, a PDF keeps the report readable without naming affected users. For an internal cleanup, a CSV filtered to high-risk findings can help your team divide the work. Include identifiers only if they're needed to act on the findings.
+
+<Admonition type="info" title="Exporting from Compliance requires Premium">
+  All plans can export from Findings. The Compliance view is Premium only.
+</Admonition>
+
+To export a report for a particular framework, open [Compliance](/workspace-audit/compliance/), select the framework, and choose **Export for your auditor**.

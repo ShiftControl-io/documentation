@@ -1,0 +1,34 @@
+---
+title: 'Get Started with Workspace Audit'
+sidebar_label: 'Getting started'
+description: 'Start Workspace Audit in your existing ShiftControl organization or sign up for standalone Workspace Audit.'
+---
+
+import Admonition from '@theme/Admonition';
+
+Connect Google Workspace to see what needs attention. If you already use ShiftControl, start in your existing organization. If you only want to audit Google Workspace, sign up for standalone Workspace Audit.
+
+## Use your existing ShiftControl organization
+
+1. [Sign in to ShiftControl](https://app.shiftcontrol.io/) and open the organization you want to audit. Don't create another organization for the same Google Workspace domain.
+2. If Google Workspace isn't connected, open **Settings → Directories** and [connect Google Workspace](/using-shiftcontrol/Settings/directories/#google-workspace-marketplace-app-or-oauth). If Google is already connected but Audit asks for more access, follow the prompt to review and authorize the missing permissions.
+
+<Admonition type="info" title="Check timing on Free">
+  After the first check, Free normally checks every three months. **Check now** is available when the next check is due or when you have an extra check available.
+</Admonition>
+
+3. Open **Workspace Audit → Findings**. If there isn't a completed check yet, choose **Check now** when available. The check runs in the background; come back to Findings when it finishes.
+
+Core and Enterprise include Workspace Audit Premium; Starter includes Standard. See the [plan comparison](/workspace-audit/overview/#compare-plans) for what each tier shows.
+
+## Sign up for standalone Workspace Audit
+
+1. Open the [Workspace Audit signup page](https://app.shiftcontrol.io/auth/signup?signupProduct=workspace_audit) and sign in with your work Google account. Follow the prompts to set up your organization.
+2. Choose **Connect Google Workspace** and review the requested permissions. If you aren't a Google Workspace **Super Admin**, choose **Not a Super Admin? Ask your admin** to request authorization from one.
+3. Wait for the first check to finish. You can close the page and return later. Your report opens once settings, users, and groups are ready; connected-app findings can appear later.
+
+Standalone signup starts on Workspace Audit Free. It does not start a ShiftControl Core trial. If signup tells you Workspace Audit is unavailable, contact [ShiftControl Support](mailto:support@shiftcontrol.io).
+
+## After the first check
+
+Start with [Findings](/workspace-audit/findings-and-fixes/) to see what needs attention and what to do about it. If you want to review the connection before authorizing it, see [Additional scopes for Workspace Audit](/using-shiftcontrol/Integrations/guides/Google-Workspace-App-Authorization/#additional-scopes-for-workspace-audit).

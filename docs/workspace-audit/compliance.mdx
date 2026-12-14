@@ -1,0 +1,33 @@
+---
+title: 'Workspace Audit Compliance'
+sidebar_label: 'Compliance'
+description: 'Review Google Workspace findings mapped to security benchmarks and compliance frameworks.'
+---
+
+The Compliance view connects Google Workspace findings to controls in security benchmarks and compliance frameworks. Use it to collect evidence for a review and identify where a setting needs attention or a control still needs a manual check.
+
+import Admonition from '@theme/Admonition';
+import ModeScreenshot from '@site/src/components/ModeScreenshot';
+
+## How coverage works
+
+Workspace Audit maps supported findings to specific controls. It does not certify compliance or test every requirement in a framework. A passing finding is evidence about the setting checked, not a pass for the whole framework.
+
+The supported mappings include the **CIS Google Workspace Benchmark**, **CISA SCuBA**, **SOC 2 Type II**, **ISO 27001**, **NIST SP 800-53**, and **CIS Controls v8**.
+
+## Review a framework
+
+<ModeScreenshot path="WorkspaceAudit/Compliance" modes={["google-only", "jc-google", "google-jc"]} alt="Workspace Audit Compliance showing a selected benchmark, coverage, and checks mapped to it" />
+
+<Admonition type="info" title="Compliance requires Premium">
+  The Compliance view is available on Workspace Audit Premium, including Premium through ShiftControl Core or Enterprise.
+</Admonition>
+
+1. Open **Workspace Audit → Compliance** and choose a framework.
+2. Review the statuses of mapped findings. Open a finding to read the evidence. If Workspace Audit couldn't check something or asks for manual verification, review that control separately instead of treating it as passed.
+3. Choose **Export for your auditor** to prepare a report for the selected framework. Check which findings and identifying details it will include before sharing.
+
+For example, before a CIS review, investigate failed checks and note any controls the audit couldn't check. If an auditor asks for evidence about how Google Workspace is configured, use the mapped findings and include only the details the reviewer needs.
+
+- [Findings and fixes](/workspace-audit/findings-and-fixes/)
+- [Export a report](/workspace-audit/exports/)

@@ -55,6 +55,18 @@ const sidebars: SidebarsConfig = {
         },
         {
             type: 'category',
+            label: 'Workspace Audit',
+            items: [
+                'workspace-audit/overview',
+                'workspace-audit/getting-started',
+                'workspace-audit/findings-and-fixes',
+                'workspace-audit/changes-and-alerts',
+                'workspace-audit/compliance',
+                'workspace-audit/exports',
+            ],
+        },
+        {
+            type: 'category',
             collapsed: false,
             label: 'Using ShiftControl (Admins)',
             items: [
