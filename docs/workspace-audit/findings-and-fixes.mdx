@@ -1,0 +1,51 @@
+---
+title: 'Workspace Audit Findings and Fixes'
+sidebar_label: 'Findings and fixes'
+description: 'Review Google Workspace Audit findings, recheck changes, apply supported fixes, and record accepted risks.'
+---
+
+Findings show what the last check found and, where available, which settings, users, or groups are affected. Start with high-risk findings, but read each finding before changing anything: a setting may be intentional for one group and a problem for another.
+
+import Admonition from '@theme/Admonition';
+import ModeScreenshot from '@site/src/components/ModeScreenshot';
+
+## Review a finding
+
+<ModeScreenshot path="WorkspaceAudit/Findings" modes={["google-only", "jc-google", "google-jc"]} alt="Workspace Audit Findings showing the latest results, risk levels, and the findings grid" />
+
+<Admonition type="info" title="Finding details – Free, Standard, and Premium tiers">
+  Free shows selected headlines and counts with limited evidence, Standard shows more evidence, and Premium shows the most.
+</Admonition>
+
+1. Open **Workspace Audit → Findings** and narrow the list by risk or area, such as **Groups** or **Sign-in and passwords**.
+2. Open a finding. Read what was checked, what the result means, and any affected entities or fix steps available to you.
+3. Decide whether to fix it in ShiftControl or follow the instructions in the Google Admin console. If the check couldn't run, read the reason before treating the result as a pass or a failure.
+
+If a finding doesn't list individual users or groups, that may be a tier limit, not a sign that no one is affected.
+
+## Fix and verify
+
+For example, if a private team group allows anyone to join, preview the proposed restriction before applying it. For a setting such as 2-step verification enforcement, use the Google Admin console and plan the change with your team before turning it on.
+
+<Admonition type="info" title="Fix availability – Free, Standard, and Premium tiers">
+  Free includes limited fixes, such as the supported fix for public group joining; Standard and Premium include more Google Groups fixes, and Premium adds more guided steps.
+</Admonition>
+
+1. If you see **Fix with ShiftControl** and have the required ShiftControl role and Google permissions, open it, review the proposed change and affected groups, and confirm only the changes you intend to make.
+2. If there is no in-product fix, follow the finding's steps in Google Workspace when available. Running the audit never applies a fix by itself.
+
+<Admonition type="info" title="Recheck a finding – Standard and Premium tiers">
+  On Free, wait for the next scheduled check, or use **Check now** when it is available.
+</Admonition>
+
+After making a change in Google Workspace, open the finding and choose **Check again** to verify it without waiting for the next scheduled run.
+
+## Accept a risk
+
+<Admonition type="info" title="Risk acceptance – Premium tier">
+  An admin can record or undo a risk acceptance without changing the Google Workspace setting.
+</Admonition>
+
+Use risk acceptance for an intentional exception. For example, if a group must be open to external members, open the finding, record why you accept the risk, and limit the scope to the group that needs the exception when the finding supports it. Set an expiry if the exception is temporary.
+
+See [Changes and alerts](/workspace-audit/changes-and-alerts/) to review what changed after a check.

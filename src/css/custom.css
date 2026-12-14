@@ -384,6 +384,11 @@ html[data-theme='dark'] .accordion-content {
 
 /* ─── Config Mode Selector ─── */
 
+html {
+  --config-mode-bar-height: 44px;
+  scroll-padding-top: var(--config-mode-bar-height);
+}
+
 .config-mode-bar {
   position: fixed;
   top: var(--ifm-navbar-height, 60px);
@@ -397,7 +402,7 @@ html[data-theme='dark'] .accordion-content {
 
 /* Offset main content below the fixed mode selector bar */
 .main-wrapper {
-  padding-top: 44px;
+  padding-top: var(--config-mode-bar-height);
 }
 
 html[data-theme='dark'] .config-mode-bar {
@@ -405,7 +410,7 @@ html[data-theme='dark'] .config-mode-bar {
 }
 
 .config-mode-bar--placeholder {
-  height: 44px;
+  height: var(--config-mode-bar-height);
 }
 
 .config-mode-bar__inner {

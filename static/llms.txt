@@ -15,6 +15,12 @@ ShiftControl connects to identity providers (JumpCloud, Google Workspace) and HR
 
 - [Introduction](https://docs.shiftcontrol.io/): Overview of ShiftControl and what it does
 - [Quickstart](https://docs.shiftcontrol.io/getting-started/quickstart/): Get started with ShiftControl
+- [Workspace Audit Overview](https://docs.shiftcontrol.io/workspace-audit/overview/): Google Workspace checks and a walkthrough of findings, changes, and compliance
+- [Get Started with Workspace Audit](https://docs.shiftcontrol.io/workspace-audit/getting-started/): Set up Workspace Audit in ShiftControl or sign up for it on its own
+- [Findings and Fixes](https://docs.shiftcontrol.io/workspace-audit/findings-and-fixes/): Investigate findings, apply supported fixes, and record accepted risks
+- [Changes and Alerts](https://docs.shiftcontrol.io/workspace-audit/changes-and-alerts/): Review findings history and configure email alerts and weekly summaries
+- [Compliance](https://docs.shiftcontrol.io/workspace-audit/compliance/): Review evidence against security benchmarks and compliance frameworks
+- [Exports](https://docs.shiftcontrol.io/workspace-audit/exports/): Download or email PDF and CSV reports
 - [User Management](https://docs.shiftcontrol.io/using-shiftcontrol/Users/User-management/): View, filter, and manage all users
 - [Adding a User](https://docs.shiftcontrol.io/using-shiftcontrol/Users/Adding-a-user/): Create user identities and provision access
 - [Editing a User](https://docs.shiftcontrol.io/using-shiftcontrol/Users/Editing-a-user/): Profile, security, OAuth permissions, SaaS costs

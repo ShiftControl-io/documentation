@@ -1,0 +1,38 @@
+---
+title: 'Workspace Audit Changes and Alerts'
+sidebar_label: 'Changes and alerts'
+description: 'Review Google Workspace Audit history and set up email alerts and weekly summaries.'
+---
+
+Use Changes to see what a check found, what got worse, and what was fixed. Use email alerts to hear about changes without keeping Workspace Audit open.
+
+import Admonition from '@theme/Admonition';
+import ModeScreenshot from '@site/src/components/ModeScreenshot';
+
+## Review changes
+
+A change records what Workspace Audit observed between checks. It may include who made the change when Google provides enough information. If you just tightened a group setting, look for the finding to be marked fixed after a check. If a problem returns, open the finding from Changes to see what's affected now.
+
+<ModeScreenshot path="WorkspaceAudit/Changes" modes={["google-only", "jc-google", "google-jc"]} alt="Workspace Audit Changes showing newly found, fixed, and accepted findings" />
+
+<Admonition type="info" title="Findings history – Standard and Premium tiers">
+  Standard shows the last 90 days of findings history, Premium shows the full history, and Free shows only current findings.
+</Admonition>
+
+1. Open **Workspace Audit → Changes**.
+2. Filter the list to the period or type of change you're investigating. Open a change to see its details or follow **View** to the current finding.
+
+## Configure email alerts and a weekly summary
+
+<ModeScreenshot path="WorkspaceAudit/Alert-settings" modes={["google-only", "jc-google", "google-jc"]} alt="Workspace Audit settings for email recipients, alert triggers, and risk levels" />
+
+<Admonition type="info" title="Email alerts and weekly summaries – Standard and Premium tiers">
+  An admin configures these emails for the organization.
+</Admonition>
+
+1. Open **Settings → Workspace Audit**.
+2. Under **Email alerts**, choose to email all Audit admins, add specific email addresses, or both. Use a security team mailbox if more than one person needs to see the alerts.
+3. Under **When to alert**, choose whether to hear when something gets worse, when something gets fixed, or both. Set the risk threshold for worsening findings so the team only gets the alerts it can act on.
+4. Turn on **Weekly summary** if you also want a recap of changes and outstanding findings. Save each section you edit.
+
+See [Findings and fixes](/workspace-audit/findings-and-fixes/) to investigate the results behind a change or alert.

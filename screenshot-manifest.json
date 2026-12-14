@@ -69,7 +69,11 @@
     "user_detail_digital_card": "/admin/org/users/view/{user_id}?tab=digitalCard",
     "device_inventory": "/admin/org/devices",
     "employee_apps": "/",
-    "employee_orgchart": "/orgchart"
+    "employee_orgchart": "/orgchart",
+    "workspace_audit_findings": "/admin/workspace-audit/findings",
+    "workspace_audit_changes": "/admin/workspace-audit/changes",
+    "workspace_audit_compliance": "/admin/workspace-audit/compliance",
+    "workspace_audit_alert_settings": "/settings/workspace-audit"
   },
   "modes": {
     "jc_gws": { "folder": "jc-google", "params": "?mode=jc_gws", "label": "JumpCloud + Google Workspace" },
@@ -82,6 +86,49 @@
   },
   "screenshots": {
     "_comment": "All paths relative to static/img/ShiftControl/. All captured per mode × per theme unless 'modes' restricts it.",
+
+    "WorkspaceAudit/Walkthrough": {
+      "route": "/admin/workspace-audit/findings",
+      "description": "Animated WebP: show Findings, open a finding, then show Changes and Compliance in the local Workspace Audit screenshot demo.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/overview.mdx"]
+    },
+    "WorkspaceAudit/Findings": {
+      "route": "/admin/workspace-audit/findings",
+      "description": "Premium findings with the latest check, risk levels, and results. Enable Workspace Audit in the local screenshot demo before capture.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/overview.mdx", "docs/workspace-audit/findings-and-fixes.mdx"]
+    },
+    "WorkspaceAudit/Changes": {
+      "route": "/admin/workspace-audit/changes",
+      "description": "Premium change history with new, fixed, and accepted findings.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/changes-and-alerts.mdx"]
+    },
+    "WorkspaceAudit/Compliance": {
+      "route": "/admin/workspace-audit/compliance",
+      "description": "Premium compliance view with framework selection and mapped checks.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/compliance.mdx"]
+    },
+    "WorkspaceAudit/Alert-settings": {
+      "route": "/settings/workspace-audit",
+      "description": "Email alert recipients, triggers, and risk settings.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/changes-and-alerts.mdx"]
+    },
+    "WorkspaceAudit/Export": {
+      "route": "/admin/workspace-audit/findings",
+      "description": "Click Export and share to show the report format, finding filters, and sharing options.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/exports.mdx"]
+    },
 
     "Users/User-management": {
       "route": "/admin/org/users",
