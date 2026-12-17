@@ -5,19 +5,24 @@ description: 'Start Workspace Audit in your existing ShiftControl organization o
 ---
 
 import Admonition from '@theme/Admonition';
+import ModeScreenshot from '@site/src/components/ModeScreenshot';
 
 Connect Google Workspace to see what needs attention. If you already use ShiftControl, start in your existing organization. If you only want to audit Google Workspace, sign up for standalone Workspace Audit.
 
 ## Use your existing ShiftControl organization
 
+If Google Workspace is already connected, you can review findings that use your existing access while a Google Workspace Super Admin approves any missing permissions. For example, you can look into an email authentication issue while waiting for approval to check your single sign-on settings.
+
+<ModeScreenshot path="WorkspaceAudit/Turn-on-prompt" modes={["google-only", "jc-google", "google-jc"]} alt="Findings page showing the Turn on Workspace Audit prompt and the findings available before approval" />
+
 1. [Sign in to ShiftControl](https://app.shiftcontrol.io/) and open the organization you want to audit. Don't create another organization for the same Google Workspace domain.
-2. If Google Workspace isn't connected, open **Settings → Directories** and [connect Google Workspace](/using-shiftcontrol/Settings/directories/#google-workspace-marketplace-app-or-oauth). If Google is already connected but Audit asks for more access, follow the prompt to review and authorize the missing permissions.
+2. If Google Workspace isn't connected, open **Settings → Directories** and [connect Google Workspace](/using-shiftcontrol/Settings/directories/#google-workspace-marketplace-app-or-oauth).
+3. Open **Workspace Audit → Findings**. If you see **Turn on Workspace Audit**, choose **Approve access**. A Google Workspace **Super Admin** must approve the two read-only permissions so Workspace Audit can check your security and single sign-on settings. Under **Already checked with the access you gave us**, you can review findings that don't need the extra permissions.
+4. If there isn't a completed check yet, choose **Check now** when available. The check runs in the background. Return to **Findings** when it finishes and start with the highest-risk findings.
 
 <Admonition type="info" title="Check timing – Free tier">
   After the first check, Free normally checks every three months, and you can choose **Check now** when the next check is due or you have an extra check available.
 </Admonition>
-
-3. Open **Workspace Audit → Findings**. If there isn't a completed check yet, choose **Check now** when available. The check runs in the background; come back to Findings when it finishes.
 
 ## Sign up for standalone Workspace Audit
 
