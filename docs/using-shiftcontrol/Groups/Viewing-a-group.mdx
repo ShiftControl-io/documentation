@@ -7,6 +7,7 @@ icon: 'users'
 
 import ConditionalContent from '@site/src/components/ConditionalContent';
 import ModeScreenshot from '@site/src/components/ModeScreenshot';
+import ThemedImage from '@theme/ThemedImage';
 
 <p style={{fontSize: "large"}}>See who's in a group, why they're there, what apps they can access, and how the rules work — all at a glance.</p>
 
@@ -39,6 +40,20 @@ Shows other groups whose members are included in this group. If you nest the "En
 ### Individual
 
 Shows users who were manually added to the group — useful for one-off exceptions or contractors who don't match any dynamic rule.
+
+<ConditionalContent modes={["jc-google", "google-jc", "google-only"]}>
+
+For Google Groups, the **Individual** tab can also show an **Everyone in** row with a **Domain-wide** badge. The badge means the group includes everyone in the Google Workspace domain, not just the people listed below it. When reviewing who can use an app assigned to the group, don't rely on the individual member count alone.
+
+The row is read-only in ShiftControl. To add or remove domain-wide membership, open the group in the Google Admin console.
+
+</ConditionalContent>
+
+<ConditionalContent modes={["google-only"]}>
+
+<ThemedImage sources={{ light: "/img/ShiftControl/Groups/gws-only/light/Group-domain-wide-membership.webp", dark: "/img/ShiftControl/Groups/gws-only/dark/Group-domain-wide-membership.webp" }} alt="Individual tab with a Domain-wide badge above the list of individual Google Group members" />
+
+</ConditionalContent>
 
 ### External
 

@@ -23,6 +23,22 @@ import ModeScreenshot from '@site/src/components/ModeScreenshot';
 
 If a finding doesn't list individual users or groups, that may be a tier limit, not a sign that no one is affected.
 
+## Review app passwords and less secure app access
+
+In **Workspace Audit → Findings**, select **Sign-in and passwords**. Two separate findings tell you whether to review individual accounts or a Google Workspace policy:
+
+### App passwords
+
+The app-password finding counts people who have app passwords, not organizational units. Use **Affected users** to see whose app passwords need review. Before revoking an app password, check whether the user still relies on the app: it can stop syncing when its password is revoked.
+
+<ModeScreenshot path="WorkspaceAudit/App-password-finding" modes={["google-only", "jc-google", "google-jc"]} alt="App-password finding showing one affected user and the number of app passwords on that account" />
+
+### Less secure app access
+
+Open **Less secure app access is allowed** to see which organizational units allow less secure app access. Use **Where this is set** to tell whether the policy is set on a unit or inherited from a parent unit before you change it in Google Admin. This finding counts affected organizational units, not users. Apps already using OAuth are not affected by the policy change.
+
+<ModeScreenshot path="WorkspaceAudit/Less-secure-app-access-finding" modes={["google-only", "jc-google", "google-jc"]} alt="Less secure app access finding showing one organizational unit with its own setting and one that inherits the setting" />
+
 ## Review findings for a Google group
 
 If you're reviewing access to a private team group, start with that group to see if its settings let people join without approval. You can then check whether other groups share the same problem.
