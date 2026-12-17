@@ -23,6 +23,16 @@ import ModeScreenshot from '@site/src/components/ModeScreenshot';
 
 If a finding doesn't list individual users or groups, that may be a tier limit, not a sign that no one is affected.
 
+## Review findings for a Google group
+
+If you're reviewing access to a private team group, start with that group to see if its settings let people join without approval. You can then check whether other groups share the same problem.
+
+<ModeScreenshot path="WorkspaceAudit/Group-audit-tab" modes={["google-only", "jc-google", "google-jc"]} alt="Audit tab for a Google group showing a membership finding and a link to other groups with the same problem" />
+
+1. In **Management → Groups → All groups**, open the Google group you want to review.
+2. Select **Audit** to see the findings for that group.
+3. Choose **See all groups with this problem** to open the full finding and see which other groups are affected.
+
 ## Fix and verify
 
 For example, if a private team group allows anyone to join, preview the proposed restriction before applying it. For a setting such as 2-step verification enforcement, use the Google Admin console and plan the change with your team before turning it on.
@@ -39,6 +49,8 @@ For example, if a private team group allows anyone to join, preview the proposed
 </Admonition>
 
 After making a change in Google Workspace, open the finding and choose **Check again** to verify it without waiting for the next scheduled run.
+
+To review a fix made in ShiftControl, open **Settings → Audit log**. The log records the action; the finding shows what the latest check found.
 
 ## Accept a risk
 

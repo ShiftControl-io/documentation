@@ -101,6 +101,20 @@
       "component": "ModeScreenshot",
       "usedIn": ["docs/workspace-audit/overview.mdx", "docs/workspace-audit/findings-and-fixes.mdx"]
     },
+    "WorkspaceAudit/Turn-on-prompt": {
+      "route": "/admin/workspace-audit/findings?demoState=beforeAccess",
+      "description": "Findings before approval, showing the Turn on Workspace Audit prompt and checks that need no new access.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/getting-started.mdx"]
+    },
+    "WorkspaceAudit/Group-audit-tab": {
+      "route": "/admin/org/groups/view/{group}",
+      "description": "Open the Audit tab to show a finding for the selected group and the link to other affected groups.",
+      "modes": ["jc_gws", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/workspace-audit/findings-and-fixes.mdx"]
+    },
     "WorkspaceAudit/Changes": {
       "route": "/admin/workspace-audit/changes",
       "description": "Premium change history with new, fixed, and accepted findings.",
