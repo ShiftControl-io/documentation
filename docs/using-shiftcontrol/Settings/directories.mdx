@@ -46,10 +46,14 @@ Each directory row shows at a glance whether the integration is healthy:
 
 ## Connecting a Directory
 
-1. Find the directory you want to connect in the list.
-2. Click the **⋮ menu** and select **Authenticate**.
-3. Follow the OAuth or credential flow for that service. Most connectors require admin-level access.
-4. Once authenticated, the Status changes to **Enabled** and Health shows **Healthy** when the first sync completes.
+If you've added a supported directory app, such as your HR system, but haven't set up its connector, it appears in **Directories** as **Disabled** with **Auth required**. Adding the app doesn't start syncing its data.
+
+1. Open **Settings → Connectors → Directories** and find the app. Use **All types** to narrow the list to **HRIS** or **Identity Provider**. If the app isn't listed, check that you've [added it from the App Catalog](/using-shiftcontrol/Apps/Adding-an-app/).
+2. Open the app's **⋮ menu**, select **Enable**, and then select **Confirm**.
+3. If authorization is required, open the row menu again and follow the provider's authorization flow. Most connectors require admin-level access to the service.
+4. Check that the row shows **Enabled** and that authorization is provided. Check **Health** after the first sync to confirm that data is flowing.
+
+<ModeScreenshot path="Settings/Enable-directory-connector" alt="Directories showing a disabled HRIS connector with the Enable action open" />
 
 <Admonition type="tip" title="Connecting Google Workspace?">
     The [Google Workspace App Authorization](/using-shiftcontrol/Integrations/guides/Google-Workspace-App-Authorization/) page explains every scope ShiftControl requests, the consent screen, and how to delegate authorization to a Google Workspace Super Admin via a 48-hour link if you're not the Super Admin yourself. During onboarding, new organizations can also connect through the Marketplace app — see [Google Workspace: Marketplace App or OAuth](#google-workspace-marketplace-app-or-oauth).

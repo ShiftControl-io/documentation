@@ -288,6 +288,14 @@
       "component": "Screenshot",
       "usedIn": ["docs/using-shiftcontrol/Groups/Editing-a-group.mdx"]
     },
+    "Groups/Group-domain-wide-membership": {
+      "route": "/admin/org/groups/view/0196cd13-8005-7389-8b48-8520f5c7879a",
+      "tab": "Individual",
+      "description": "All Active Users showing the read-only Domain-wide membership row. Only mocked in gws_only.",
+      "modes": ["gws_only"],
+      "component": "ThemedImage",
+      "usedIn": ["docs/using-shiftcontrol/Groups/Viewing-a-group.mdx"]
+    },
     "Groups/Group-sidebar-rules": {
       "route": "/admin/org/groups/view/{group}",
       "action": "Right sidebar > Rules tab",
@@ -469,6 +477,14 @@
       "description": "Upgrade window for the Google Workspace Marketplace app. Add &demoState=directoriesOAuth, then click the Upgrade badge in the Google row Connection column and capture the dialog. Only mocked in gws_only.",
       "modes": ["gws_only"],
       "component": "ThemedImage",
+      "usedIn": ["docs/using-shiftcontrol/Settings/directories.mdx"]
+    },
+    "Settings/Enable-directory-connector": {
+      "route": "/settings/connectors/directories",
+      "action": "Open the BambooHR row menu to show Enable.",
+      "description": "An installed HRIS app with a disabled directory connector that can be enabled.",
+      "modes": ["jc_gws", "jc_only", "gws_only"],
+      "component": "ModeScreenshot",
       "usedIn": ["docs/using-shiftcontrol/Settings/directories.mdx"]
     },
     "Settings/Google-admins": {
