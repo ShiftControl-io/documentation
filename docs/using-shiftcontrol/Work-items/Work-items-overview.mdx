@@ -1,7 +1,7 @@
 ---
 title: 'Work Items Overview'
 description: 'Understand how ShiftControl tracks approvals, access changes, onboarding work, and manual tasks from one queue.'
-keywords: ['ShiftControl', 'work items', 'approvals', 'onboarding', 'access requests', 'email change', 'update app email']
+keywords: ['ShiftControl', 'work items', 'approvals', 'onboarding', 'access requests', 'email change', 'update app email', 'credential handoff']
 ---
 
 import ModeScreenshot from '@site/src/components/ModeScreenshot';
@@ -42,6 +42,7 @@ The type describes what a work item is for. Titles below show the standard wordi
 | People lifecycle | Enabling | Give Alex access | Automatic lifecycle event or admin-created | Assigned automatically; falls back to the **Default admin** when nobody else owns it. |
 | People lifecycle | Disabling | Remove Alex's access | Automatic lifecycle event or admin-created | Assigned automatically; falls back to the **Default admin** when nobody else owns it. |
 | People lifecycle | Deprovisioning | Remove Alex's access | Automatic lifecycle event or admin-created | Assigned automatically; falls back to the **Default admin** when nobody else owns it. |
+| People lifecycle | Credential handoff | Deliver new joiner credentials | Automatically for eligible HRIS new hires | Configured recipient in Credential Handoff settings (defaults to **Default admin**). |
 | Access steps | Grant access | Give Alex access to Salesforce | Lifecycle, approved request, or admin | App's primary admin when available; otherwise **Default admin**. |
 | Access steps | Revoke access | Remove Alex's access to Salesforce | Lifecycle, approved request, or admin | App's primary admin when available; otherwise **Default admin**. |
 | Access steps | Add to group | Add Alex to the Engineering group | Lifecycle or admin | Admin selected for the work; otherwise **Default admin**. |
@@ -75,6 +76,24 @@ An item is created when the email changes in any of these ways:
 Every app the person has access to gets an item, including apps that use SSO or SCIM, because there is no reliable way to tell whether an app follows the change on its own. If an app already handled it, mark the item **Done**.
 
 No items are created when Work Items is turned off, when the person has no app access, for archived apps, when only the capitalization of the address changed, or when the rename itself didn't happen (for example, the new address is already in use). If an open item already exists for the same person, app and new email, ShiftControl doesn't add another one, even when the change is reported more than once. If the email changes again before the item is finished, ShiftControl cancels the open item and replaces it with one that goes from the open item's old address to the newest address, because an item that isn't **Done** means the app hasn't been updated yet. If the app already uses the newer address, mark the item **Done** first so the next change starts from that address. If the email is changed back, the open item is canceled.
+
+### Credential handoff for new hires
+
+Credential Handoff gives new hires a smoother first morning without IT having to set and share a temporary password at the last minute.
+
+For an eligible account created from your HR system with a future start date, ShiftControl adds a **Deliver new joiner credentials** child item to the onboarding work item. It schedules delivery for 9 a.m. the day before the start date, using the new hire's time zone when known. Otherwise, it uses the office location's time zone, then your organization's time zone, then UTC.
+
+When the handoff runs, ShiftControl sets a temporary password on the new hire's Google Workspace or JumpCloud account and emails sign-in instructions to the recipient. The new hire must change the password at first sign-in. Only accounts still waiting for first-time setup are eligible: if a password is already set, ShiftControl skips delivery instead of overwriting it.
+
+To choose who gets the email, go to **Settings → Organization → General → Features → Credential Handoff → Settings**.
+
+<ModeScreenshot path="WorkItems/Credential-handoff-settings" alt="Credential Handoff settings showing default recipient options" />
+
+Choose **Default organization admin** (the default), **Joiner's manager**, **Specific user**, or **Group address**. For example, choose **Joiner's manager** if managers handle first-day setup. To make an exception for one new hire, reassign the child work item to the person who should get the email.
+
+If your team prefers to deliver credentials itself, turn off **Credential Handoff** on the **Features** page. The child item still appears as a reminder to send them manually.
+
+Moving the start date in your HR system reschedules the handoff. If the new hire is terminated before their start date, ShiftControl cancels it. If delivery fails or ShiftControl can't find a recipient, the child item is marked **Blocked** and its history shows why.
 
 ### Parent items and steps
 
