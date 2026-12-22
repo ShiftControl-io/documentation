@@ -1,0 +1,23 @@
+diff --git a/node_modules/domutils/dist/index.d.ts b/node_modules/domutils/dist/index.d.ts
+index c55fb09..35b3788 100644
+--- a/node_modules/domutils/dist/index.d.ts
++++ b/node_modules/domutils/dist/index.d.ts
+@@ -5,4 +5,5 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++export { isTag, isCDATA, isText, isComment, isDocument, hasChildren } from "domhandler";
+ //# sourceMappingURL=index.d.ts.map
+\ No newline at end of file
+diff --git a/node_modules/domutils/dist/index.js b/node_modules/domutils/dist/index.js
+index 6ad123e..8b7de93 100644
+--- a/node_modules/domutils/dist/index.js
++++ b/node_modules/domutils/dist/index.js
+@@ -5,4 +5,6 @@ export * from "./manipulation.js";
+ export * from "./querying.js";
+ export * from "./stringify.js";
+ export * from "./traversal.js";
++/** @deprecated Compatibility re-exports for css-select 4/5 and cheerio-select 2, which expect domutils 3's domhandler re-exports. */
++export { isTag, isCDATA, isText, isComment, isDocument, hasChildren } from "domhandler";
+ //# sourceMappingURL=index.js.map
+\ No newline at end of file
