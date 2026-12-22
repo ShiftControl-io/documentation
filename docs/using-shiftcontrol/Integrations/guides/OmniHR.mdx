@@ -131,16 +131,12 @@ Sign in to Omni HR with an account that can run the report you created. The toke
 ### Add Authorization in ShiftControl
 
 <Steps>
-    <Step title="Set the Report ID">
-        Open your Omni HR connector in ShiftControl and enable it if needed. In its actions menu, select **Edit settings**, enter the **Report ID** you obtained earlier, and save.
-    </Step>
-
-    <Step title="Provide the domain and API token">
-        In the connector's actions menu, select **Add Authorization**. Enter your company subdomain (for example, `acme` for `https://acme.omnihr.co`) and paste the API token you copied. You don't need to enter your Omni HR username or password.
+    <Step title="Provide the domain, API token, and Report ID">
+        Open your Omni HR connector in ShiftControl and enable it if needed. In its actions menu, select **Add Authorization**. Enter your company subdomain (for example, `acme` for `https://acme.omnihr.co`), paste the API token you copied, and enter the **Report ID** you obtained earlier. You don't need to enter your Omni HR username or password.
     </Step>
 
     <Step title="Authorize the Connector">
-        Select **Authorize**. ShiftControl checks that the token can access Omni HR reports and stores it for future syncs.
+        Select **Authorize**. ShiftControl checks that the token can run the report you selected and saves the connection for future syncs.
     </Step>
 
     <Step title="Monitor Synchronization">
@@ -148,11 +144,13 @@ Sign in to Omni HR with an account that can run the report you created. The toke
     </Step>
 </Steps>
 
+To change the report later, open the connector's actions menu, select **Edit settings**, enter the new **Report ID**, and save.
+
 ## Revoking Access
 
 To disconnect ShiftControl from Omni HR, revoke the token you used for ShiftControl under **Connector Tools → API Tokens**.
 
-If the token is revoked or expires, ShiftControl stops syncing and shows a reconnect task. Create a new API token in Omni HR, then paste it into ShiftControl when you reconnect. You don't need to enter the Report ID again.
+If the token is revoked or expires, ShiftControl stops syncing and shows a reconnect task. Create a new API token in Omni HR, then paste it into ShiftControl and confirm the Report ID when you reconnect.
 
 ## Benefits
 
