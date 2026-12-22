@@ -695,7 +695,7 @@
     "EmployeePortal/My-card": {
       "route": "/my-card",
       "tab": "My card",
-      "description": "Employee portal My card tab — live card, QR, copy link, and QR download sizes. Sidebar label is 'My digital card'. Click the tab; there is no URL param.",
+      "description": "Employee portal My card tab with a published card and the desktop Share my card panel, including the QR code, copy link, and download sizes. Sidebar label is 'My digital card'. Click the tab; there is no URL param.",
       "modes": ["jc_gws", "jc_only", "gws_only"],
       "component": "ModeScreenshot",
       "usedIn": ["docs/employee-guide/employee-portal/my-card.mdx"]
