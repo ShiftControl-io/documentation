@@ -38,12 +38,6 @@ ShiftControl polls Omni HR hourly to spot new hires, role changes, and departure
 Before setting up the connector in ShiftControl, you need to create a report in Omni HR that exposes the employee fields required for the connector:
 
 <Steps>
-    <Step title="Prepare a user account for API access">
-        - We recommend a dedicated Omni HR user that can run the report you create below
-        - The user must sign in to Omni HR with a username and password: accounts that only sign in through SSO or one-time codes cannot be used
-        - ShiftControl signs in once with these credentials to create a Personal Access Token named "ShiftControl", then uses only that token
-    </Step>
-
     <Step title="Navigate to Reports in Omni HR">
         Access the Reports section in your Omni HR dashboard
         
@@ -104,24 +98,45 @@ Before setting up the connector in ShiftControl, you need to create a report in 
     </Step>
 </Steps>
 
-### Step 2: Add Authorization in ShiftControl
+### Create an Omni HR API Token
 
-Once you have created the report in Omni HR and have obtained the report ID, you can set up the connector in ShiftControl:
+Sign in to Omni HR with an account that can run the report you created. The token has the same access as that account, so use a dedicated account with only the access it needs if possible.
+
+<Admonition type="info" title="Required permission">
+    Your Omni HR role needs **Create and revoke personal access tokens**. The built-in **Admin** role has it by default. If you don't see **API Tokens**, ask an Omni HR admin to open your role under **Settings → Access Control** and check the permission under **Connector Tools**.
+
+    <img src="/img/ShiftControl/Integrations/OmniHR/OmniHR-token-permission-light.webp" alt="Create and revoke personal access tokens permission under Connector Tools" />
+</Admonition>
 
 <Steps>
-    <Step title="Add the Omni HR App">
-        Navigate to Integrations → Omni HR and select "Add Authorization"
+    <Step title="Open API Tokens">
+        In Omni HR, go to **Connector Tools → API Tokens** and select **Create Token**.
+
+        <img src="/img/ShiftControl/Integrations/OmniHR/OmniHR-api-tokens-light.webp" alt="API Tokens under Connector Tools in Omni HR" />
     </Step>
 
-    <Step title="Provide Credentials">
-        Enter the following credentials:
-        - Username & Password: the dedicated Omni HR user you prepared
-        - Omni HR Domain: the subdomain only, e.g. `acme` if your URL is https://acme.omnihr.co
-        - Custom Report ID – the ID of the report you created in the previous step
+    <Step title="Name the token and choose an expiration">
+        Give the token a name you will recognize, such as `ShiftControl`. It must be different from your other active token names. Choose an expiration that meets your organization's policy. Select **Never** if your policy allows a token without an expiration date, then select **Create**.
+
+        <img src="/img/ShiftControl/Integrations/OmniHR/OmniHR-create-token-light.webp" alt="Create Token dialog with a name and the Never expiration option selected" />
+    </Step>
+
+    <Step title="Copy the token">
+        Select **Copy** before closing the dialog. Omni HR shows the token only once. Keep it somewhere secure until you paste it into ShiftControl.
+
+        <img src="/img/ShiftControl/Integrations/OmniHR/OmniHR-copy-token-light.webp" alt="Token confirmation with a Copy button and the token value hidden" />
+    </Step>
+</Steps>
+
+### Add Authorization in ShiftControl
+
+<Steps>
+    <Step title="Provide the domain, API token, and Report ID">
+        Open your Omni HR connector in ShiftControl and enable it if needed. In its actions menu, select **Add Authorization**. Enter your company subdomain (for example, `acme` for `https://acme.omnihr.co`), paste the API token you copied, and enter the **Report ID** you obtained earlier. You don't need to enter your Omni HR username or password.
     </Step>
 
     <Step title="Authorize the Connector">
-        Click "Authorize". ShiftControl signs in once, creates a Personal Access Token named "ShiftControl" with no expiry, checks the report, and stores only the token. Your password is not stored.
+        Select **Authorize**. ShiftControl checks that the token can run the report you selected and saves the connection for future syncs.
     </Step>
 
     <Step title="Monitor Synchronization">
@@ -129,17 +144,13 @@ Once you have created the report in Omni HR and have obtained the report ID, you
     </Step>
 </Steps>
 
-## How Authorization Works
-
-- **One-time sign-in**: When you connect, ShiftControl signs in with the username and password once to create a Personal Access Token named "ShiftControl"
-- **Token-only sync**: Hourly and on-demand syncs use only the token. The password is never stored
-- **No expiry**: The token is created without an expiry date
+To change the report later, open the connector's actions menu, select **Edit settings**, enter the new **Report ID**, and save.
 
 ## Revoking Access
 
-To disconnect ShiftControl from Omni HR, delete the token named "ShiftControl" in the user's Personal Access Tokens settings in Omni HR.
+To disconnect ShiftControl from Omni HR, revoke the token you used for ShiftControl under **Connector Tools → API Tokens**.
 
-Once the token is revoked, syncing stops and ShiftControl shows a "Reconnect Omni HR" task. Reconnecting signs in again, creates a fresh token, and removes the old one.
+If the token is revoked or expires, ShiftControl stops syncing and shows a reconnect task. Create a new API token in Omni HR, then paste it into ShiftControl and confirm the Report ID when you reconnect.
 
 ## Benefits
 
