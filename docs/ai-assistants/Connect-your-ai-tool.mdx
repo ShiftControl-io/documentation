@@ -6,17 +6,44 @@ icon: 'plug'
 ---
 
 import Admonition from '@theme/Admonition';
+import ModeScreenshot from "@site/src/components/ModeScreenshot";
 import { Steps, Step } from "@site/src/components/Steps";
 
 <p style={{fontSize: "large"}}>Install paths for every supported AI client. Pick yours and follow the steps.</p>
 
 <Admonition type="info" title="Same endpoint for every client">
-    All AI clients connect to the same MCP server: <code>https://mcp.shiftcontrol.io/mcp</code>. OAuth discovery is at <code>https://mcp.shiftcontrol.io/.well-known/oauth-authorization-server</code>, and both Dynamic Client Registration and Client ID Metadata Documents are supported for client registration. You'll be prompted to sign in to ShiftControl in your browser the first time the AI calls a tool.
+    All AI clients connect to the same MCP server: <code>https://mcp.shiftcontrol.io/mcp</code>. OAuth discovery is at <code>https://mcp.shiftcontrol.io/.well-known/oauth-authorization-server</code>, and both Dynamic Client Registration and Client ID Metadata Documents are supported for client registration. For connections that don't use Claude Auto-Connect, you'll be prompted to sign in to ShiftControl in your browser the first time the AI calls a tool.
 </Admonition>
 
 <Admonition type="tip" title="Using Claude? The plugin brings the server with it">
-    The ShiftControl plugin carries the MCP server alongside the Skills, so there is nothing to configure here. In Claude Code, installing the plugin installs the server. In the Claude desktop app and on claude.ai, the plugin lists ShiftControl on its <strong>Connectors</strong> tab and one click on <strong>Connect</strong> finishes it. <a href="/ai-assistants/Skills/">Skills</a> has that route. Everything below is for setting the server up by hand, which is what you need in every other tool.
+    The ShiftControl plugin carries the MCP server alongside the Skills. In Claude Code, installing the plugin installs the server. In the Claude desktop app and on claude.ai, the plugin lists ShiftControl on its <strong>Connectors</strong> tab and one click on <strong>Connect</strong> finishes it. <a href="/ai-assistants/Skills/">Skills</a> has that route. Use the other instructions below to set the server up by hand.
 </Admonition>
+
+## Claude Auto-Connect
+
+On Claude Team and Enterprise plans, set up Auto-Connect once for your organization so team members can use the ShiftControl MCP server in Claude without a ShiftControl sign-in or consent screen.
+
+### How it works
+
+ShiftControl matches each Claude user's email address to a confirmed member of your ShiftControl organization. The match ignores letter case but keeps dots and plus tags. Auto-Connect never creates users, and each person keeps their existing ShiftControl roles and permissions.
+
+### Common scenarios
+
+- **Roll out Claude to an existing team.** Confirm that each team member has the same email address in Claude and ShiftControl. Once you enable Auto-Connect, those members can use ShiftControl from Claude without approving the connection individually.
+- **Change someone's access.** Update their [ShiftControl role](/using-shiftcontrol/Settings/user-roles/) or revoke their access in ShiftControl. Access tokens expire after one hour, so the change takes effect within at most one hour.
+
+### Set up Auto-Connect
+
+1. In your Claude settings, copy your organization's trusted issuer URL. It looks like `https://identity.anthropic.com/issuers/<issuer-id>`.
+2. In ShiftControl, go to **Settings → Organization → General → MCP**.
+3. Under **Auto-Connect**, paste the URL into **Claude issuer URL** and select **Add issuer** to register it. Then turn on **Enable Claude Auto-Connect**.
+
+<ModeScreenshot path="Settings/MCP-auto-connect" alt="MCP settings showing the Claude Auto-Connect toggle, trusted issuer list, and Add issuer button" />
+
+### Things to know
+
+- You need a ShiftControl admin account with permission to manage organization settings.
+- Auto-Connect accepts only Claude-issued identity assertions from a registered issuer URL in the form `https://identity.anthropic.com/issuers/<issuer-id>`. Each issuer URL can be registered to only one ShiftControl organization.
 
 ## Claude Desktop (macOS, Windows, Linux)
 
@@ -41,7 +68,7 @@ import { Steps, Step } from "@site/src/components/Steps";
         ```
     </Step>
     <Step title="Restart Claude Desktop">
-        The first tool call opens ShiftControl in your browser to sign in. Approve, and the tool call completes.
+        If your organization doesn't use Claude Auto-Connect, the first tool call opens ShiftControl in your browser to sign in. Approve, and the tool call completes.
     </Step>
 </Steps>
 
