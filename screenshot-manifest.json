@@ -516,6 +516,13 @@
       "component": "ModeScreenshot",
       "usedIn": ["docs/using-shiftcontrol/Settings/org-details.mdx"]
     },
+    "Settings/MCP-auto-connect": {
+      "route": "/settings/mcp",
+      "description": "Claude Auto-Connect switch and trusted issuer settings",
+      "modes": ["jc_gws", "jc_only", "gws_only"],
+      "component": "ModeScreenshot",
+      "usedIn": ["docs/ai-assistants/Connect-your-ai-tool.mdx"]
+    },
     "Settings/Account-settings": {
       "route": "/settings/account",
       "description": "Personal profile — name, email, security methods",
