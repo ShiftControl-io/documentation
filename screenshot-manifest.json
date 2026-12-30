@@ -162,10 +162,11 @@
     "Users/User-detail-info": {
       "route": "/admin/org/users/view/{first_user}",
       "tab": "Details",
-      "description": "User detail — profile fields, directory status icons in header. jc_gws shows Google Workspace section below standard fields.",
+      "action": "Use the mode-appropriate user ID and show Employee type in the Details tab without entering edit mode.",
+      "description": "User Details showing Employee type, profile fields, and directory status icons.",
       "modes": ["jc_gws", "jc_only", "gws_only"],
       "component": "ModeScreenshot",
-      "usedIn": ["docs/using-shiftcontrol/Users/Editing-a-user.mdx"]
+      "usedIn": ["docs/using-shiftcontrol/Users/Viewing-a-user.mdx", "docs/using-shiftcontrol/Users/Editing-a-user.mdx"]
     },
     "Users/User-detail-google-section": {
       "route": "/admin/org/users/view/{first_user}",

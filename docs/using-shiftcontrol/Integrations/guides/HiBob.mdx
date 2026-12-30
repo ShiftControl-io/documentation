@@ -33,6 +33,14 @@ Our HiBob connector offers several improvements over JumpCloud's native connecto
 2. **Comprehensive Change Detection**: Automatically detects adds, updates, disables, and re-enables
 3. **Smart Pre-start Provisioning**: By default, ShiftControl enables new users 7 days before their start date so Gmail, Calendar, and Docs are ready without sending a welcome email
 
+### Employee type
+
+ShiftControl uses HiBob's **Employment Contract** (`payroll.employment.contract`) as the user's **Employee type**. If **Employment Contract** is missing or blank, it uses **Employment Type** (`payroll.employment.type`) instead.
+
+ShiftControl syncs **Employee type** to JumpCloud and Google Workspace when those directories are connected. In Google Workspace, the value appears in the **Employee type** field in the Google Admin console. You can also use it in [dynamic group rules](/using-shiftcontrol/Groups/Editing-a-group/), so group membership can follow changes in HiBob.
+
+If the HiBob service user lacks **View** permission for both fields, HiBob omits them and ShiftControl leaves the existing **Employee type** unchanged.
+
 ## Creating a HiBob Service User
 
 Before setting up the connector in ShiftControl, create a dedicated HiBob service user to read employee data.
