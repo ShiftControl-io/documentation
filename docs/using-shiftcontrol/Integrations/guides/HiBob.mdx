@@ -31,27 +31,51 @@ Our HiBob connector offers several improvements over JumpCloud's native connecto
 
 1. **Regular Synchronization**: ShiftControl polls HiBob regularly and compares records
 2. **Comprehensive Change Detection**: Automatically detects adds, updates, disables, and re-enables
-3. **Smart Pre-start Provisioning**: 5 days before a new hire's start date, we enable the account in silent mode so Gmail, Calendar, and Docs are ready without emailing the user
+3. **Smart Pre-start Provisioning**: By default, ShiftControl enables new users 7 days before their start date so Gmail, Calendar, and Docs are ready without sending a welcome email
 
 ## Creating a HiBob Service User
 
-Before setting up the connector in ShiftControl, create a HiBob service user (service account) which ShiftControl will use to read user data. Follow HiBob's official documentation for service users: https://apidocs.hibob.com/docs/api-service-users
+Before setting up the connector in ShiftControl, create a dedicated HiBob service user to read employee data.
 
 <Steps>
     <Step title="Sign in to HiBob">
-        Sign in to your HiBob instance with administrator permissions.
+        Sign in to HiBob as an admin.
     </Step>
 
     <Step title="Create a Service User">
-        Follow the HiBob documentation linked above to create a new service user (sometimes called a service account). Name it something identifiable like `ShiftControl`.
+        1. Go to **Bob products** → **System Settings** → **Integrations**.
+        2. Select **Automation** from **All categories**, then click **Manage** on the **Service users** tile.
+        3. Click **+ New service user**. Enter a unique name and a display name, such as `ShiftControl`, then click **Next**.
+        4. Copy the service user ID and token, then click **Done**. HiBob only shows the token when it generates it. Keep both credentials secure for setup in ShiftControl.
     </Step>
 
-    <Step title="Assign Scopes">
-        Ensure the service user has the necessary scopes/permissions to read employee/user data. Refer to the HiBob docs for the exact scopes required.
+    <Step title="Create a Permission Group and Add the Service User">
+        1. In **System Settings**, go to **Account** → **Permission groups**.
+        2. Click **+ Add permission group** → **Service user** and name the group `ShiftControl`.
+        3. In **Members**, select the service user you created and click **Apply**. Click **Create**, then **Confirm**.
     </Step>
 
-    <Step title="Copy Credentials">
-        When the service user is created, copy the Service user ID and the Service user token (keep these secure). You will provide these to ShiftControl during setup.
+    <Step title="Grant View Permissions">
+        Open the permission group, click **Edit permissions**, and go to **People's data** → **People's fields**.
+
+        Look for each field by name first. The categories below are examples and may differ in your HiBob setup. Expand the category that contains the field and enable **View** for that field only. This lets you leave salary and other sensitive fields closed. ShiftControl does not need **Edit** or **View history**.
+
+        | Usual category | Fields | Used for |
+        | --- | --- | --- |
+        | Basic info | ID, First name, Last name, Display name, Work email | Identity |
+        | Work | Employee ID, Department, Job title, Site, Start date, Reports to, Manager's ID, Manager's email | Profile, manager, onboarding date |
+        | Lifecycle | Status, Termination date | Offboarding |
+        | Personal | Personal email | Personal email (optional) |
+
+        Also grant **View** for any custom field you use for **Team** or to exclude users in ShiftControl.
+    </Step>
+
+    <Step title="Include Employees Who Have Left">
+        1. In **People's data**, open **Access data for**.
+        2. Choose **Select people by condition**, then click **Edit**.
+        3. Remove **Lifecycle status equals Employed** if it is present, click **Apply**, and save the permission changes.
+
+        The default active-only access hides employees who have left. ShiftControl cannot offboard an employee it cannot see.
     </Step>
 </Steps>
 
@@ -75,6 +99,10 @@ Before setting up the connector in ShiftControl, create a HiBob service user (se
         ShiftControl will begin synchronizing with HiBob automatically — check the connector status page for progress and any errors.
     </Step>
 </Steps>
+
+## Troubleshooting
+
+- **A field is empty for every user**: Check that the service user's permission group has **View** for that field under **People's data** → **People's fields**. HiBob can omit a field without returning an error if the service user cannot view it.
 
 ## Benefits
 
