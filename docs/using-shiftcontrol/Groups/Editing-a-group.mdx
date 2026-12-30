@@ -24,9 +24,7 @@ Any combination of these three rule types can be active on a single group. Users
 
 ## How It Works
 
-When you edit a group, you see two tabs: **General** and **Group Rules**. Within the rules area, membership is shown across the same four tabs you see when viewing the group — **Dynamic**, **Nested**, **Individual**, and **External** — each with a live count.
-
-The General tab holds the group's name, description, tag, and Google Sync settings. The Group Rules tab is where you configure membership. A right sidebar shows live group information including the current count of users, apps, and rules.
+On the group detail page, use the tabs under **Assignments** to configure membership: **Dynamic**, **Nested**, **Individual**, and **External**. Each shows a live count. The right sidebar shows group information, including the current counts of users and apps.
 
 When you change a group's rules and save, ShiftControl immediately recalculates membership. Users who now match the rules are added and gain app access. Users who no longer match are removed and lose app access. This happens in real time.
 
@@ -34,13 +32,15 @@ When you change a group's rules and save, ShiftControl immediately recalculates 
 
 ## Common Scenarios
 
-**Automatically assign all users in a department** -- Edit the group, go to Group Rules, and add a dynamic rule: "When Department equals Accounting." Every user whose Department attribute is set to "Accounting" is automatically added. When someone transfers out of Accounting, they are automatically removed.
+**Automatically assign all users in a department** -- Open the group's **Dynamic** tab and add a rule: "When Department equals Accounting." Every user whose Department attribute is set to "Accounting" is automatically added. When someone transfers out of Accounting, they are automatically removed.
 
 **Build a group that combines multiple teams** -- Create a "Product Organization" group and nest the "Engineering," "Design," and "Product Management" groups inside it. Everyone in those three teams is automatically a member of the Product Organization group and gets access to any apps assigned to it.
 
 **Grant temporary access to a contractor** -- A contractor needs access to a specific tool for a project. Add them as an individual assignment to the relevant group. When the project ends, remove their individual assignment to revoke access. You can verify their access was revoked by checking their [User Detail](/using-shiftcontrol/Users/Editing-a-user/) page — the Apps tab in the sidebar will reflect the change.
 
 **Automate distribution lists** -- Set up a dynamic rule for Location equals "Singapore" and [enable Google Sync](/using-shiftcontrol/Groups/Adding-a-group/#syncing-with-google-workspace) on the group. Now you have a `singapore@yourcompany.com` distribution list that updates automatically as people join or leave that office.
+
+**Send separate updates to full-time employees, contractors, and interns** -- If your HR system sends these categories to ShiftControl, create a distribution group for each one. In each group's **Dynamic** tab, set **Employee type** to **equals** and use the exact value from the profile, such as `Full-Time`, `Contract`, or `Intern`. When a contractor becomes a full-time employee and their profile updates, the rules move them to the matching list without a manual membership change.
 
 ## Step-by-Step
 
@@ -55,21 +55,20 @@ When you change a group's rules and save, ShiftControl immediately recalculates 
     </Step>
 
     <Step title="Configure Dynamic Rules">
-        Switch to the **Group Rules** tab. Under the **Dynamic** section, click **Add condition** to create a new rule.
+        Under **Assignments**, open the **Dynamic** tab, select **Edit details**, then click **Add condition** to create a new rule.
 
         Each dynamic rule follows the pattern: **When [attribute] equals [value]**.
 
-        Available attributes include:
-        - **Cost Center**
+        Google Workspace and JumpCloud groups both support:
         - **Department**
-        - **Description**
-        - **Primary Email**
-        - **Employee Type**
-        - **Job Title**
+        - **Employee type**
+        - **Job title**
         - **Location**
         - **Manager**
         - **User State**
         - **Team**
+
+        JumpCloud groups also support **Cost Center**, **Description**, and **Primary Email**. **Employee type** uses the same operators for both directories: **equals**, **not equals**, **starts with**, **ends with**, **contains**, and **does not contain**.
 
         You can add multiple conditions to a single rule. For example: "When Department equals Engineering AND Location equals San Francisco" to target only engineers in a specific office.
 
