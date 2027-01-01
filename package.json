@@ -19,6 +19,7 @@
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
+    "@docusaurus/faster": "^3.10.2",
     "@docusaurus/plugin-client-redirects": "^3.10.2",
     "@docusaurus/plugin-content-docs": "^3.10.2",
     "@docusaurus/plugin-content-pages": "^3.10.2",
@@ -66,10 +67,7 @@
     "parse5@^7.0.0": "^8.1.1",
     "tinypool": "^2.2.0",
     "uuid": "^11.1.1",
-    "websocket-driver": "^0.8.3",
-    "@docusaurus/bundler": {
-      "html-minifier-terser": "^8.0.0"
-    }
+    "websocket-driver": "^0.8.3"
   },
   "allowScripts": {
     "core-js@3.51.0": true,

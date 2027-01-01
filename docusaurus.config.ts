@@ -54,6 +54,11 @@ const config: Config = {
 
     url: 'https://docs.shiftcontrol.io',
     baseUrl: '/',
+    future: {
+        faster: {
+            swcHtmlMinimizer: true,
+        },
+    },
 
     // Cloudflare Pages forces trailing slashes via 308 redirect.
     // This ensures Docusaurus-generated links match the final URL,
