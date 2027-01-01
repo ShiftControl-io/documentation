@@ -82,10 +82,9 @@ function getModeFromUrl(): ConfigMode | undefined {
   if (typeof window === 'undefined') return undefined;
   const params = new URLSearchParams(window.location.search);
   const param = params.get('mode');
-  if (param && param in URL_PARAM_MAP) {
-    return URL_PARAM_MAP[param];
-  }
-  return undefined;
+  if (!param || !Object.hasOwn(URL_PARAM_MAP, param)) return undefined;
+  const mode = URL_PARAM_MAP[param];
+  return isValidMode(mode) ? mode : undefined;
 }
 
 function getModeUrlParam(mode: ConfigMode): string {
